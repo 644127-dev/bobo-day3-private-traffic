@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>波波直播 Day 3 · 视频号导企微私域流量红利与实战打法</title>
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --card: #111827;
+    --card2: #1a2236;
+    --border: rgba(99,202,255,0.15);
+    --accent1: #38bdf8;
+    --accent2: #818cf8;
+    --accent3: #34d399;
+    --accent4: #fb923c;
+    --accent5: #f472b6;
+    --text: #e2e8f0;
+    --muted: #8892a4;
+    --gold: #fbbf24;
+    --warn: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ——— 星空背景 ——— */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at 20% 20%, rgba(56,189,248,0.05) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 80%, rgba(129,140,248,0.06) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ——— 顶部英雄区 ——— */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 60px 24px 50px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(160deg, rgba(56,189,248,0.08) 0%, rgba(129,140,248,0.06) 100%);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent1), var(--accent2), transparent);
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(56,189,248,0.12);
+    border: 1px solid rgba(56,189,248,0.3);
+    border-radius: 20px;
+    padding: 4px 14px; font-size: 12px; color: var(--accent1);
+    margin-bottom: 16px;
+  }
+  .badge::before { content: '●'; font-size: 8px; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .hero h1 {
+    font-size: clamp(22px, 4vw, 36px);
+    font-weight: 700;
+    background: linear-gradient(135deg, #38bdf8, #818cf8, #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+  .hero-meta {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 16px;
+    font-size: 13px; color: var(--muted);
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 4px; }
+
+  /* ——— 导航栏 ——— */
+  .toc-bar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,14,26,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    overflow-x: auto; white-space: nowrap;
+  }
+  .toc-bar::-webkit-scrollbar { height: 3px; }
+  .toc-bar::-webkit-scrollbar-thumb { background: var(--accent1); border-radius: 3px; }
+  .toc-inner {
+    display: inline-flex; gap: 0; min-width: 100%;
+    justify-content: center;
+  }
+  .toc-inner a {
+    display: inline-block;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .toc-inner a:hover { color: var(--accent1); border-color: var(--accent1); }
+
+  /* ——— 主内容 ——— */
+  .container { max-width: 960px; margin: 0 auto; padding: 40px 20px 80px; position: relative; }
+
+  /* ——— 章节标题 ——— */
+  .section {
+    margin-bottom: 56px;
+    animation: fadeUp .4s ease both;
+  }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:none} }
+  .section-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 24px;
+  }
+  .section-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 20px; font-weight: 700; color: var(--text);
+  }
+  .section-title span { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 8px; }
+  .divider {
+    flex: 1; height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+    margin-left: 12px;
+  }
+
+  /* ——— 卡片 ——— */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .2s, border-color .2s;
+  }
+  .card:hover { transform: translateY(-2px); border-color: rgba(99,202,255,0.3); }
+  .card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  }
+  .card.blue::before   { background: var(--accent1); }
+  .card.purple::before { background: var(--accent2); }
+  .card.green::before  { background: var(--accent3); }
+  .card.orange::before { background: var(--accent4); }
+  .card.pink::before   { background: var(--accent5); }
+  .card.gold::before   { background: var(--gold); }
+  .card.red::before    { background: var(--warn); }
+
+  .card h3 {
+    font-size: 15px; font-weight: 600;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card h3 .tag {
+    font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 20px;
+    background: rgba(56,189,248,0.15); color: var(--accent1);
+  }
+  .card h3 .tag.warn { background: rgba(239,68,68,0.15); color: var(--warn); }
+  .card h3 .tag.green { background: rgba(52,211,153,0.15); color: var(--accent3); }
+  .card h3 .tag.gold { background: rgba(251,191,36,0.15); color: var(--gold); }
+
+  .card ul { padding-left: 18px; }
+  .card ul li { margin-bottom: 8px; font-size: 14px; color: var(--text); }
+  .card ul li::marker { color: var(--accent1); }
+  .card ul li strong { color: var(--accent1); }
+  .card ul li .hl { color: var(--accent3); font-weight: 600; }
+  .card ul li .warn { color: var(--warn); font-weight: 600; }
+  .card p { font-size: 14px; color: #c8d3e0; }
+
+  /* ——— 数据统计条 ——— */
+  .stats-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+  .stat-val { font-size: 28px; font-weight: 700; background: linear-gradient(135deg,var(--accent1),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* ——— 流程图 ——— */
+  .flow {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0;
+    margin: 16px 0;
+  }
+  .flow-item {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .flow-arrow {
+    padding: 0 8px; color: var(--accent1); font-size: 16px;
+  }
+
+  /* ——— 双栏对比 ——— */
+  .compare-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    margin-top: 16px;
+  }
+  @media(max-width:600px){ .compare-grid{ grid-template-columns:1fr; } }
+  .compare-col {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .compare-col h4 {
+    font-size: 14px; font-weight: 600;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-col ul { padding-left: 16px; }
+  .compare-col ul li { font-size: 13px; margin-bottom: 6px; }
+
+  /* ——— 金句区 ——— */
+  .quote-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .quote-card {
+    background: linear-gradient(135deg, rgba(56,189,248,0.06) 0%, rgba(129,140,248,0.06) 100%);
+    border: 1px solid rgba(129,140,248,0.2);
+    border-radius: 12px;
+    padding: 18px 20px;
+    position: relative;
+  }
+  .quote-card::before {
+    content: '"';
+    position: absolute; top: 8px; left: 14px;
+    font-size: 48px; color: rgba(129,140,248,0.15);
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+  .quote-card p {
+    font-size: 14px; color: var(--text);
+    padding-top: 20px;
+    line-height: 1.7;
+    font-style: italic;
+  }
+  .quote-tag {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 11px; padding: 2px 8px; border-radius: 20px;
+    background: rgba(129,140,248,0.15); color: var(--accent2);
+  }
+
+  /* ——— 编辑模式 ——— */
+  .edit-bar {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    z-index: 200;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+  }
+  .edit-btn {
+    width: 48px; height: 48px; border-radius: 50%;
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.5);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .edit-btn:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(0,0,0,.6); }
+  .btn-edit { background: linear-gradient(135deg, var(--accent1), var(--accent2)); color: #fff; }
+  .btn-save { background: linear-gradient(135deg, var(--accent3), #059669); color: #fff; display:none; }
+  .btn-copy { background: linear-gradient(135deg, var(--gold), #d97706); color: #fff; display:none; }
+  .edit-label {
+    font-size: 11px; color: var(--muted); background: var(--card);
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 3px 8px; display:none;
+  }
+  .editing-mode .btn-save, .editing-mode .btn-copy, .editing-mode .edit-label { display: flex; }
+  .editing-mode .btn-edit { display: none; }
+
+  /* 编辑时高亮可编辑区 */
+  .editing-mode [contenteditable="true"] {
+    outline: 1px dashed rgba(56,189,248,0.4);
+    border-radius: 4px;
+    padding: 2px 4px;
+    min-height: 1em;
+  }
+  .editing-mode [contenteditable="true"]:focus {
+    outline: 2px solid var(--accent1);
+    background: rgba(56,189,248,0.05);
+  }
+  .edit-toast {
+    position: fixed; top: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--card); border: 1px solid var(--accent3);
+    color: var(--accent3); border-radius: 8px;
+    padding: 8px 20px; font-size: 13px;
+    opacity: 0; transition: opacity .3s;
+    pointer-events: none; z-index: 300;
+  }
+  .edit-toast.show { opacity: 1; }
+
+  /* ——— 知识标签 ——— */
+  .tag-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .chip {
+    font-size: 11px; padding: 3px 10px; border-radius: 20px;
+    border: 1px solid; cursor: default;
+  }
+  .chip.blue   { border-color:rgba(56,189,248,.4);  color:var(--accent1);  background:rgba(56,189,248,.08); }
+  .chip.purple { border-color:rgba(129,140,248,.4); color:var(--accent2);  background:rgba(129,140,248,.08); }
+  .chip.green  { border-color:rgba(52,211,153,.4);  color:var(--accent3);  background:rgba(52,211,153,.08); }
+  .chip.orange { border-color:rgba(251,146,60,.4);  color:var(--accent4);  background:rgba(251,146,60,.08); }
+  .chip.pink   { border-color:rgba(244,114,182,.4); color:var(--accent5);  background:rgba(244,114,182,.08); }
+
+  /* ——— 告警框 ——— */
+  .alert {
+    border-radius: 10px; padding: 14px 18px; margin: 12px 0;
+    border-left: 3px solid;
+    font-size: 13px;
+  }
+  .alert.red   { background: rgba(239,68,68,.06);  border-color: var(--warn);    color: #fca5a5; }
+  .alert.green { background: rgba(52,211,153,.06); border-color: var(--accent3); color: #6ee7b7; }
+  .alert.blue  { background: rgba(56,189,248,.06); border-color: var(--accent1); color: #93c5fd; }
+  .alert.gold  { background: rgba(251,191,36,.06); border-color: var(--gold);    color: #fcd34d; }
+  .alert strong { font-weight: 700; }
+
+  /* ——— 阶段条 ——— */
+  .phase-row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .phase-item {
+    flex: 1; min-width: 120px;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .phase-num { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .phase-name { font-size: 13px; font-weight: 600; color: var(--accent1); margin-bottom: 6px; }
+  .phase-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* ——— 十条线模块 ——— */
+  .modules-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px,1fr)); gap: 10px; margin-top: 14px; }
+  .module-item {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    text-align: center;
+    transition: all .2s;
+  }
+  .module-item:hover { border-color: var(--accent1); transform: translateY(-2px); }
+  .module-day { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .module-name { font-size: 14px; font-weight: 600; }
+  .module-core { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+  /* scroll top */
+  .back-top {
+    position: fixed; bottom: 24px; left: 24px;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--muted); font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; text-decoration: none;
+    transition: all .2s; z-index: 200;
+  }
+  .back-top:hover { color: var(--accent1); border-color: var(--accent1); }
+
+  /* ——— 目录索引图标 ——— */
+  .icon-video   { background: rgba(56,189,248,.15); }
+  .icon-strategy{ background: rgba(129,140,248,.15); }
+  .icon-ops     { background: rgba(52,211,153,.15); }
+  .icon-consult { background: rgba(251,146,60,.15); }
+  .icon-system  { background: rgba(244,114,182,.15); }
+  .icon-quotes  { background: rgba(251,191,36,.15); }
+
+  @media(max-width:640px){
+    .toc-inner a { padding: 10px 10px; font-size: 12px; }
+    .container { padding: 24px 14px 60px; }
+    .card { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 编辑提示 -->
+<div class="edit-toast" id="editToast"></div>
+
+<!-- 英雄区 -->
+<div class="hero" id="top">
+  <div class="badge">直播逐字稿精华整理 · Day 3</div>
+  <h1 contenteditable="false" id="main-title">视频号导企微私域流量红利与实战打法</h1>
+  <div class="hero-meta">
+    <span>📅 2026-06-17</span>
+    <span>⏱ 约2.5小时（3段录音）</span>
+    <span>👤 主播：波波</span>
+    <span>🎯 三大主题：流量红利 · 经营系统 · 商业咨询</span>
+  </div>
+  <div class="tag-chips" style="justify-content:center; margin-top:16px;">
+    <span class="chip blue">视频号导企微</span>
+    <span class="chip purple">线索型短视频</span>
+    <span class="chip green">矩阵策略</span>
+    <span class="chip orange">完整操盘系统</span>
+    <span class="chip pink">AI赛道建议</span>
+    <span class="chip blue">商业咨询实录</span>
+  </div>
+</div>
+
+<!-- 导航 -->
+<nav class="toc-bar">
+  <div class="toc-inner">
+    <a href="#sec-opportunity">流量红利判断</a>
+    <a href="#sec-platform">平台战略逻辑</a>
+    <a href="#sec-ops">实操打法</a>
+    <a href="#sec-matrix">矩阵策略</a>
+    <a href="#sec-system">经营闭环系统</a>
+    <a href="#sec-consult">连麦咨询</a>
+    <a href="#sec-quotes">金句精选</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- 数据亮点 -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-val">¥0.3</div>
+      <div class="stat-label">单个直播预约成本</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">1500</div>
+      <div class="stat-label">矩阵高峰日加粉数</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">50</div>
+      <div class="stat-label">单资质最多可绑账号数</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">30%</div>
+      <div class="stat-label">抖音大号到粉率（100万粉→30万私域）</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">3</div>
+      <div class="stat-label">当前开放类目数（教育·汽车·家居）</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">10</div>
+      <div class="stat-label">完整操盘系统模块数</div>
+    </div>
+  </div>
+
+  <!-- ① 流量红利判断 -->
+  <section class="section" id="sec-opportunity">
+    <div class="section-header">
+      <div class="section-icon icon-video">📡</div>
+      <div class="section-title">一、流量红利判断 <span>为什么说现在是历史级机会？</span></div>
+      <div class="divider"></div>
+    </div>
+
+    <div class="card blue" contenteditable="false">
+      <h3>1.1 主播流量操盘经历回顾 <span class="tag">个人验证</span></h3>
+      <ul>
+        <li><strong>公众号派单时代：</strong>写一篇文案，找大量公众号号主投放广告，当天可获得 500~1000 个精准低价线索，造富一大批从业者</li>
+        <li><strong>2018年后：</strong>暂停流量业务，两年亏损 1500 万元</li>
+        <li><strong>2020年5月：</strong>抓住抖音短视频红利，做到 100 万粉丝，同期布局抖音 AD 投放 + 小红书图文矩阵</li>
+        <li><strong>视频号早期（2021）：</strong>直播在线人数达 1300～1500，是最早一批视频号直播玩家；因内容涉及"私域"被频繁封号，打掉正反馈后中断运营</li>
+      </ul>
+    </div>
+
+    <div class="card green" contenteditable="false">
+      <h3>1.2 抓住流量红利的核心心法 <span class="tag green">方法论</span></h3>
+      <ul>
+        <li>所有成功抓住流量红利的人，都理解：<strong class="hl">做流量只有一个点——找到一招简单有效的小动作，然后无限重复</strong></li>
+        <li>抓住后：单点重度压上，不做雨露均沾，把全部精力压在一个点上</li>
+        <li>流量是零和博弈：总量固定，越早进场越能吃到最大份额</li>
+        <li class="warn">随着玩家增多，用户产生"抗药性"，同时流量价格逐步抬升 → <strong>务必快速行动</strong></li>
+      </ul>
+    </div>
+
+    <div class="card gold" contenteditable="false">
+      <h3>1.3 为什么说 2026 年视频号导企微是历史级红利？</h3>
+      <ul>
+        <li>视频号已进入平台发展<strong>第三阶段</strong>（开放高客单站外导流），相当于<strong>三年前抖音开放私域</strong>的历史节点</li>
+        <li>企微左下角组件极度丝滑，<span class="hl">多一步都不行</span>，当前恰好满足便捷度要求</li>
+        <li>教培赛道已出现实测案例：单账号挂企微后，单条视频从 3～5 赞暴涨至 1000～2000 赞</li>
+        <li>汽车、教培、家居赛道均刷到明显效果，多行业同步验证</li>
+      </ul>
+    </div>
+
+    <div class="alert blue">
+      <strong>⚡ 核心结论：</strong>开通时间窗口短暂，越早测试越早建立素材库 → 先发优势明显，不宜等待
+    </div>
+  </section>
+
+  <!-- ② 平台战略逻辑 -->
+  <section class="section" id="sec-platform">
+    <div class="section-header">
+      <div class="section-icon icon-strategy">🧠</div>
+      <div class="section-title">二、平台战略逻辑 <span>读懂平台才能顺势而为</span></div>
+      <div class="divider"></div>
+    </div>
+
+    <div class="card purple" contenteditable="false">
+      <h3>2.1 内容平台发展三阶段模型</h3>
+      <div class="phase-row">
+        <div class="phase-item">
+          <div class="phase-num">第一阶段</div>
+          <div class="phase-name">拉新积累 DAU</div>
+          <div class="phase-desc">用娱乐/刚需内容积累原始用户<br>视频号早期：鸡汤、新闻体、八卦<br>目标：有人看</div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-num">第二阶段</div>
+          <div class="phase-name">站内电商闭环</div>
+          <div class="phase-desc">发展电商 GMV<br><strong style="color:var(--warn)">封杀站外导私域</strong><br>平台在站内形成自己的交易闭环</div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-num">第三阶段 ← 当前</div>
+          <div class="phase-name">开放高客单导流</div>
+          <div class="phase-desc">为高客单商家开放站外导流<br>当前视频号正处于此阶段<br>≈ 3年前的抖音</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card blue" contenteditable="false">
+      <h3>2.2 开放类目与限制逻辑</h3>
+      <ul>
+        <li><strong>当前开放三大类目：</strong>教育培训 · 汽车 · 家居房产</li>
+        <li><strong class="warn">永不开放：</strong>消费品（平台需要消费品交易留在站内闭环）</li>
+        <li>服务类高客单产品是平台第三阶段的核心导流对象</li>
+        <li>私域 / 导流是全平台敏感词 → 内容标题、短视频均需规避，改用"企业管理""获客"等替代词</li>
+      </ul>
+    </div>
+
+    <div class="alert red">
+      <strong>⚠️ 风险提示：</strong>"私域"属于各平台敏感词，视频完播率再高也会被限流、无法投放。务必使用平台允许的赛道话术（企业管理 / 经营 / 获客）代替私域表述。
+    </div>
+  </section>
+
+  <!-- ③ 实操打法 -->
+  <section class="section" id="sec-ops">
+    <div class="section-header">
+      <div class="section-icon icon-ops">⚙️</div>
+      <div class="section-title">三、视频号导企微实操打法 <span>大号双线策略</span></div>
+      <div class="divider"></div>
+    </div>
+
+    <div class="card green" contenteditable="false">
+      <h3>3.1 核心认知：线索型短视频 vs 内容型短视频 <span class="tag warn">关键区分</span></h3>
+      <div class="compare-grid">
+        <div class="compare-col">
+          <h4 style="color:var(--accent3)">✅ 线索型短视频（发传单逻辑）</h4>
+          <ul>
+            <li>核心目标：用户看到即立刻添加企微</li>
+            <li>必须有明确的<strong>钩子</strong>和<strong>行动指令</strong></li>
+            <li>本质是广告，不创造内容价值</li>
+            <li>配合企微组件，左下角一键添加</li>
+            <li>需搭配投流推送，靠付费流量触达</li>
+          </ul>
+        </div>
+        <div class="compare-col">
+          <h4 style="color:var(--warn)">❌ 内容型短视频（价值贡献逻辑）</h4>
+          <ul>
+            <li>核心目标：传递价值，涨粉涨账号权重</li>
+            <li>挂营销组件会导致用户默认"你要收割我"</li>
+            <li>用户直接划走，影响自然流</li>
+            <li>无法单独承担导流功能</li>
+            <li>内容和导流天然互斥，不可并存</li>
+          </ul>
+        </div>
+      </div>
+      <div class="alert blue" style="margin-top:14px;">
+        <strong>核心结论：</strong>挂企微的视频只走付费流，付费流与自然流竞争规则不同，不会相互影响
+      </div>
+    </div>
+
+    <div class="card blue" contenteditable="false">
+      <h3>3.2 大号双线路策略（推荐）</h3>
+      <p style="margin-bottom:12px; font-size:13px; color:var(--muted);">单账号运营，同时走两条内容线路，降低封号风险，同时保持导流功能</p>
+      <div class="compare-grid">
+        <div class="compare-col">
+          <h4 style="color:var(--accent1)">X轴 · 内容线</h4>
+          <ul>
+            <li>持续输出优质价值内容</li>
+            <li>满足平台对优质内容的算法要求</li>
+            <li>保持账号安全和流量持续性</li>
+            <li>为整个账号建立信任基础</li>
+          </ul>
+        </div>
+        <div class="compare-col">
+          <h4 style="color:var(--accent5)">Y轴 · 导流线</h4>
+          <ul>
+            <li>单独发布线索型短视频</li>
+            <li>挂企微组件，持续测试钩子素材</li>
+            <li>每条统计获客效果，验证有效素材</li>
+            <li>配合微信豆投流放大</li>
+          </ul>
+        </div>
+      </div>
+      <div class="flow" style="margin-top:16px;">
+        <div class="flow-item">发内容视频（X轴）</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item">穿插线索视频（Y轴）</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item">线索视频投微信豆</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item">用户左下角添企微</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item">进私域完成转化</div>
+      </div>
+      <div class="alert green" style="margin-top:12px;">
+        <strong>✅ 验证案例：</strong>主播从抖音 100 万粉大号用此策略，拿到 30 万私域，到粉率高达 30%
+      </div>
+    </div>
+
+    <div class="card blue" contenteditable="false">
+      <h3>3.3 视频号预约投放干货</h3>
+      <ul>
+        <li>发布短视频 + 烧微信豆，选择<strong>"预约"</strong>作为投放目标</li>
+        <li>单个预约成本约<strong class="hl">0.3元</strong>，投入100元可获得200～300个预约</li>
+        <li>预约量 = 直播自然流的放大杠杆，<span class="hl">只会放大，不会带来负面影响</span></li>
+        <li>预约量越多 → 直播自然流越多 → 成本越低</li>
+        <li>适合主题性直播：用主题内容吸引预约，再在直播中完成转化</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ④ 矩阵策略 -->
+  <section class="section" id="sec-matrix">
+    <div class="section-header">
+      <div class="section-icon icon-ops">🔁</div>
+      <div class="section-title">四、矩阵策略 <span>规模化复制</span></div>
+      <div class="divider"></div>
+    </div>
+
+    <div class="card orange" contenteditable="false">
+      <h3>4.1 矩阵运作逻辑</h3>
+      <ul>
+        <li>过往案例：一口气做 50 个矩阵账号，每天稳定加 1500 个私域，持续约 3 个月</li>
+        <li>每个账号同样采用<strong>内容 + 线索穿插</strong>模式</li>
+        <li>建立<strong>爆款线索素材库</strong>：统计每条视频获客效果，排序后持续重复投放已验证有效的素材</li>
+        <li>一个资质可绑定 50 个账号</li>
+        <li>批量换脸重制同一脚本（用不同人脸出镜），批量发布</li>
+      </ul>
+    </div>
+
+    <div class="card red" contenteditable="false">
+      <h3>4.2 矩阵当前限制 <span class="tag warn">重要</span></h3>
+      <ul>
+        <li class="warn"><strong>人脸管控：</strong>视频号对多账号发同一张人脸有严格管控，会触发反复人脸验证</li>
+        <li>与抖音不同，抖音矩阵不做人脸管控（如切片矩阵规模很大），视频号则刻意限制</li>
+        <li>平台整体<strong>鼓励做大号</strong>，不鼓励矩阵路线</li>
+        <li>矩阵规模受人脸验证限制，无法无限复制</li>
+      </ul>
+      <div class="alert gold" style="margin-top:10px;">
+        <strong>策略建议：</strong>优先投入资源做大号双线策略；矩阵可作为补充，但需预留人力应对人脸验证问题
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑤ 完整操盘系统 -->
+  <section class="section" id="sec-system">
+    <div class="section-header">
+      <div class="section-icon icon-system">🏗️</div>
+      <div class="section-title">五、完整操盘项目经营闭环系统 <span>十条线框架</span></div>
+      <div class="divider"></div>
+    </div>
+
+    <div class="card purple" contenteditable="false">
+      <h3>5.1 核心战略逻辑</h3>
+      <ul>
+        <li><strong>战略精髓：</strong>把一件事做到行业第一，不要频繁换赛道；换赛道 = 失败概率急剧增加</li>
+        <li><strong>选对标：</strong>选活了 5 年以上、持续盈利的标杆，而非追短期赚快钱的对象</li>
+        <li><strong>木桶逻辑：</strong>企业能做多大，取决于最短的那块板，要补短板而非单纯放长板</li>
+        <li><strong>护城河逻辑：</strong>一厘米宽，一万米深；长期深耕单点才是护城河</li>
+      </ul>
+    </div>
+
+    <div class="card purple" contenteditable="false">
+      <h3>5.2 十条线模块全览</h3>
+      <div class="modules-grid">
+        <div class="module-item">
+          <div class="module-day">Day 1</div>
+          <div class="module-name" style="color:var(--accent1)">战略</div>
+          <div class="module-core">以终为始，选一件事做到第一，不换赛道</div>
+        </div>
+        <div class="module-item">
+          <div class="module-day">Day 2</div>
+          <div class="module-name" style="color:var(--accent2)">产品</div>
+          <div class="module-core">打造战略大单品，三品方法论：品类细分→品质拉高→品牌拉满</div>
+        </div>
+        <div class="module-item">
+          <div class="module-day">Day 3</div>
+          <div class="module-name" style="color:var(--accent3)">获客</div>
+          <div class="module-core">本质=满世界发传单；素材（带钩子）+ 分发（投流/矩阵）</div>
+        </div>
+        <div class="module-item">
+          <div class="module-day">Day 4</div>
+          <div class="module-name" style="color:var(--accent4)">转化</div>
+          <div class="module-core">标准化SOP三阶段：人事梳理→关系升级→产品成交</div>
+        </div>
+        <div class="module-item">
+          <div class="module-day">Day 5</div>
+          <div class="module-name" style="color:var(--accent5)">客户运营</div>
+          <div class="module-core">拉高老客户营收占比，消除对新流量依赖，提升利润稳定性</div>
+        </div>
+        <div class="module-item">
+          <div class="module-day">Day 6</div>
+          <div class="module-name" style="color:var(--gold)">渠道</div>
+          <div class="module-core">最小业绩单元；规模 = 渠道数量 × 渠道质量；先打样板再复制</div>
+        </div>
+        <div class="module-item">
+          <div class="module-day">Day 7</div>
+          <div class="module-name" style="color:var(--accent1)">人才</div>
+          <div class="module-core">培养子弟兵而非雇佣兵；业绩+人才培养双指标考核</div>
+        </div>
+        <div class="module-item">
+          <div class="module-day">Day 8</div>
+          <div class="module-name" style="color:var(--accent2)">绩效</div>
+          <div class="module-core">分钱激励机制；完整激励方案</div>
+        </div>
+        <div class="module-item">
+          <div class="module-day">Day 9</div>
+          <div class="module-name" style="color:var(--accent3)">组织</div>
+          <div class="module-core">组织思维：确定战略→做结构→找人填结构→不合适换人迭代</div>
+        </div>
+        <div class="module-item">
+          <div class="module-day">Day 10</div>
+          <div class="module-name" style="color:var(--accent4)">执行</div>
+          <div class="module-core">全员自驱执行系统；周会+目标下移落地大目标</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card purple" contenteditable="false">
+      <h3>5.3 各模块核心方法论速查</h3>
+      <ul>
+        <li><strong style="color:var(--accent1)">战略：</strong>一辈子聚焦做一件事；砍掉非核心，把全部精力浇灌到一个点上</li>
+        <li><strong style="color:var(--accent2)">产品（三品）：</strong>①品类拉细 → 先拿第一块细分金牌；②品质拉高 → 支撑高价有利润；③品牌拉满 → 统一重复差异化认知</li>
+        <li><strong style="color:var(--accent3)">获客：</strong>素材（带指令钩子的传单）+ 分发（有钱出钱投流，有力出力做矩阵）</li>
+        <li><strong style="color:var(--accent4)">转化：</strong>标准化SOP — IP打造 → 用户分类打标签 → 内容场搭建 → 三阶段成交</li>
+        <li><strong style="color:var(--accent5)">客户：</strong>业绩构成分析：若新流量占比过大 → 无利润且不稳定 → 必须深度运营老客户</li>
+        <li><strong style="color:var(--gold)">渠道：</strong>找到最小业绩单元 → 打标杆样板 → 分等级复制放大</li>
+        <li><strong style="color:var(--accent1)">人才：</strong>人是培养出来的，不是筛选出来的；构建自有人才生产线；双指标避免核心人走后企业瘫痪</li>
+        <li><strong style="color:var(--accent2)">组织：</strong>组织思维 vs 营销思维；典型案例：胡说老王（王栋），靠组织思维做微商到十几亿</li>
+        <li><strong style="color:var(--accent3)">执行：</strong>将大目标落到每天日常工作；通过周会、目标下移实现自驱运营</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ⑥ 连麦咨询实录 -->
+  <section class="section" id="sec-consult">
+    <div class="section-header">
+      <div class="section-icon icon-consult">💬</div>
+      <div class="section-title">六、连麦商业咨询实录 <span>4位创业者诊断建议</span></div>
+      <div class="divider"></div>
+    </div>
+
+    <!-- 咨询1 -->
+    <div class="card orange" contenteditable="false">
+      <h3>咨询一：企业咨询服务定位不清晰 <span class="tag">企咨从业者</span></h3>
+      <p style="margin-bottom:10px; font-size:13px;">10年企业咨询经验，服务10余个地级市小微企业，年费3000元，主打老板出镜短视频导私域，遇公域流量下滑</p>
+      <ul>
+        <li><strong>问题诊断：</strong>企业咨询是赛道不是产品；叠加技能≠产品，要从企业需求中选出一个细分方向做深做透</li>
+        <li><strong>核心建议：</strong>找到自己唯一的定位（如"同城短视频引流专家"），与定位无关的事不谈、不看、不做</li>
+        <li><strong>工具 vs 产品：</strong>短视频、AI都是工具，不是产品；上个时代赚最多钱的不是教别人做短视频的，而是用短视频把原有产业做得更大的</li>
+        <li><strong>品类拉细策略：</strong>从宽到窄，先拿到细分领域第一块金牌，再逐步扩展</li>
+      </ul>
+    </div>
+
+    <!-- 咨询2 -->
+    <div class="card blue" contenteditable="false">
+      <h3>咨询二：微商转型 + AI赛道选择 <span class="tag">连续创业者</span></h3>
+      <p style="margin-bottom:10px; font-size:13px;">2016年微商海鸭蛋项目一年半营收1000万，10年餐饮经验，2024年帮企业做AI账号变现40万，困惑于长期赛道选择</p>
+      <ul>
+        <li><strong>过往问题诊断：</strong>1000万营收60%来自层级招商招代理 → 典型早期微商周期性玩法，现已不成立；需摒弃招生牟利的不良基因</li>
+        <li><strong>AI赛道建议：</strong>优先服务个人用户（解决写作、细分问题等），不宜现在做企业AI服务（能力不足）</li>
+        <li><strong>落地路径：</strong>先用AI做出可展示成果 → 再打磨成课程售卖；AI是短期成长项目，积累后再转向长期稳定赛道</li>
+        <li><strong>选对标方法：</strong>从抖音整理10个同类博主，分析用户群体和产品结构，直接对标，无需过度思考</li>
+        <li><strong>产品结构建议：</strong><span class="hl">课程+工具</span>组合（课程是解决方案，工具是交付配套）远优于单纯卖工具</li>
+        <li><strong>长期备选：</strong>合规化微商代理模式（选一个好产品，用代理运营能力持续做）可以做10～20年</li>
+      </ul>
+    </div>
+
+    <!-- 咨询3 -->
+    <div class="card green" contenteditable="false">
+      <h3>咨询三：AI技术团队如何放大规模 <span class="tag">技术创业者·大万</span></h3>
+      <p style="margin-bottom:10px; font-size:13px;">提词大师APP创始人（国内第一款手机提词器，自然付费率15%），当前布局企业AI agent服务、B端语音硬件、C端新品</p>
+      <ul>
+        <li><strong>战略诊断：</strong>十几人团队分散多个项目 → 战略不清晰，导致最有价值的产品没得到足够关注</li>
+        <li><strong>C端产品：</strong><span class="warn">已无出路</span>，C端被头部垄断，小团队无法推起来；再好的产品没有强大销售体系也推不出去</li>
+        <li><strong>B端AI服务：</strong>割据市场，机会大；建议明确聚焦<strong>"用AI帮助企业实现AI组织转型"</strong>，一句话说清楚能解决什么问题</li>
+        <li><strong>渠道合作：</strong>自身有技术但缺渠道，可与有客户/销售能力的团队合作，自己做后端</li>
+        <li><strong>二八法则：</strong>三个项目，第一个赚1500万，二三个亏500万 → 实际到手1000万；若专注第一个可拿1500万，多项目稀释精力降低利润</li>
+      </ul>
+    </div>
+
+    <!-- 咨询4 -->
+    <div class="card pink" contenteditable="false">
+      <h3>咨询四：同城实体代运营 7000元15条 <span class="tag">代运营创业者</span></h3>
+      <p style="margin-bottom:10px; font-size:13px;">25家同城实体客户，7000元/月做15条视频（拍摄+剪辑+运营+投流全包），1人可承接7家，两条视频出线索，复购率高，想转型做培训</p>
+      <ul>
+        <li><strong>产品评价：</strong><span class="hl">7000元15条是极好的尖刀产品</span>，决策门槛低，让老板难以拒绝，快速成交</li>
+        <li><strong>不要做培训：</strong>培训赛道竞争激烈，复购差，对新流量依赖极强，极难长期经营；7000元15条比培训更有价值</li>
+        <li><strong>增长路径：</strong>用7000元15条撬开客户 → 服完后推2～5万/年的年度服务包 → 深度绑定客户实现持续复购</li>
+        <li><strong>不建议引入AI销售系统：</strong>AI能做浅层用户过滤，但深度大客户必须靠人，有害无利</li>
+      </ul>
+    </div>
+
+    <!-- 咨询5 -->
+    <div class="card gold" contenteditable="false">
+      <h3>咨询五：金融居间人圈子+后台租赁模式 <span class="tag">金融居间创业者</span></h3>
+      <p style="margin-bottom:10px; font-size:13px;">去年做支付宝金融居间产品半年赚近百万，今年开发小程序后台，想做内容平台聚集全国同行，再租赁后台</p>
+      <ul>
+        <li><strong>模式评价：完全可行</strong>，参考烧烤店老板做烧烤圈案例：通过分享门店日常聚集同行 → 做烧烤圈分享爆款菜配方 → 沉淀私域 → 转化供应链，一年做到一个多亿</li>
+        <li><strong>获客成本极低：</strong>内容吸引同行，一两元一个，且客户存活周期长达2～3年</li>
+        <li><strong>断流仍能出单：</strong>私域沉淀后不依赖持续流量，靠内容持续挖掘老用户</li>
+        <li><strong>落地步骤：</strong>做金融居间人圈子 → 每天分享行业干货/技巧 → 沉淀到私域 → 对同行提供后台租赁/工具/方法</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ⑦ 金句精选 -->
+  <section class="section" id="sec-quotes">
+    <div class="section-header">
+      <div class="section-icon icon-quotes">✨</div>
+      <div class="section-title">七、金句精选</div>
+      <div class="divider"></div>
+    </div>
+
+    <div class="quote-grid">
+      <div class="quote-card">
+        <p contenteditable="false">所有能抓住流量红利的人都理解，做流量这件事情非常简单：抓住一招，一个小动作，然后把这个动作无限重复。</p>
+        <span class="quote-tag">执行策略</span>
+      </div>
+      <div class="quote-card">
+        <p contenteditable="false">流量就是一切生意的本质。</p>
+        <span class="quote-tag">战略洞见</span>
+      </div>
+      <div class="quote-card">
+        <p contenteditable="false">最高级的流量方法一定是最简单的，它是一层窗户纸，一捅就破。</p>
+        <span class="quote-tag">方法论</span>
+      </div>
+      <div class="quote-card">
+        <p contenteditable="false">战略就是一辈子做一件事情。</p>
+        <span class="quote-tag">战略洞见</span>
+      </div>
+      <div class="quote-card">
+        <p contenteditable="false">上个时代，做短视频和直播挣到最多钱的人，绝对不是教别人做短视频直播的，而是通过短视频和直播把自己原来那个产业做得更大的。</p>
+        <span class="quote-tag">工具vs产品</span>
+      </div>
+      <div class="quote-card">
+        <p contenteditable="false">好战略就是一厘米宽，一万米深。</p>
+        <span class="quote-tag">战略洞见</span>
+      </div>
+      <div class="quote-card">
+        <p contenteditable="false">世界是二八法则，把所有精力都灌到那一件事上，把其他的事情全都忘掉，这才是好战略。</p>
+        <span class="quote-tag">执行策略</span>
+      </div>
+      <div class="quote-card">
+        <p contenteditable="false">人是培养出来的，不是选择出来的，要构建自己的人才自有生产线。</p>
+        <span class="quote-tag">人才战略</span>
+      </div>
+      <div class="quote-card">
+        <p contenteditable="false">业绩和人才是双指标，不能光看业绩，如果业绩靠一个人两个人，这个人一走你就完了。</p>
+        <span class="quote-tag">经营洞见</span>
+      </div>
+      <div class="quote-card">
+        <p contenteditable="false">单纯卖工具不ok，课带着工具，这是一个非常好的产品结构。</p>
+        <span class="quote-tag">产品方法论</span>
+      </div>
+      <div class="quote-card">
+        <p contenteditable="false">想法没有用，行动才有结果。乌龟靠坚持赢了兔子。</p>
+        <span class="quote-tag">思考启发</span>
+      </div>
+      <div class="quote-card">
+        <p contenteditable="false">成大事的核心是重复，重复是普通人最难做到的事情。</p>
+        <span class="quote-tag">执行策略</span>
+      </div>
+      <div class="quote-card">
+        <p contenteditable="false">流量从今天往后的每一天都会越来越贵，因为它是个零和博弈，抓住红利要快。</p>
+        <span class="quote-tag">执行策略</span>
+      </div>
+      <div class="quote-card">
+        <p contenteditable="false">培训是非常不好的生意，因为它复购不行，对新流量的依赖非常大，想做一辈子极其难。</p>
+        <span class="quote-tag">商业洞察</span>
+      </div>
+      <div class="quote-card">
+        <p contenteditable="false">方向的判断，比能力差距影响更大。选对方向，再平庸的人也能做出成绩。</p>
+        <span class="quote-tag">战略洞见</span>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end container -->
+
+<!-- 回顶 -->
+<a href="#top" class="back-top">↑</a>
+
+<!-- 编辑工具栏 -->
+<div class="edit-bar" id="editBar">
+  <div class="edit-label" id="editLabel">✏️ 编辑模式已开启</div>
+  <button class="edit-btn btn-save" id="btnSave" title="保存">💾</button>
+  <button class="edit-btn btn-copy" id="btnCopy" title="复制内容">📋</button>
+  <button class="edit-btn btn-edit" id="btnEdit" title="进入编辑模式">✏️</button>
+</div>
+
+<script>
+// ——— 编辑模式 ———
+const body = document.body;
+const editBar = document.getElementById('editBar');
+const btnEdit = document.getElementById('btnEdit');
+const btnSave = document.getElementById('btnSave');
+const btnCopy = document.getElementById('btnCopy');
+const toast = document.getElementById('editToast');
+
+let editing = false;
+
+function showToast(msg, dur=2000) {
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'), dur);
+}
+
+function enterEdit() {
+  editing = true;
+  body.classList.add('editing-mode');
+  editBar.classList.add('editing-mode');
+  // 让所有卡片内容可编辑
+  document.querySelectorAll('.card, .quote-card p, .hero h1').forEach(el => {
+    el.setAttribute('contenteditable', 'true');
+  });
+  showToast('✏️ 编辑模式已开启，直接点击任意内容进行修改');
+}
+
+function exitEdit() {
+  editing = false;
+  body.classList.remove('editing-mode');
+  editBar.classList.remove('editing-mode');
+  document.querySelectorAll('[contenteditable="true"]').forEach(el => {
+    el.setAttribute('contenteditable', 'false');
+  });
+}
+
+btnEdit.addEventListener('click', enterEdit);
+
+btnSave.addEventListener('click', () => {
+  // 收集所有可编辑内容
+  const data = {};
+  document.querySelectorAll('[contenteditable="true"]').forEach((el, i) => {
+    data[i] = el.innerHTML;
+  });
+  // 存入 localStorage
+  try {
+    localStorage.setItem('bobo_day3_edits', JSON.stringify(data));
+    showToast('✅ 已保存到本地浏览器！下次打开自动加载');
+  } catch(e) {
+    showToast('❌ 保存失败（存储空间不足）');
+  }
+  exitEdit();
+});
+
+btnCopy.addEventListener('click', () => {
+  // 复制纯文本
+  const sections = document.querySelectorAll('.section');
+  let text = '# 波波直播 Day3 · 视频号导企微私域流量红利与实战打法\n\n';
+  sections.forEach(s => {
+    const title = s.querySelector('.section-title');
+    if(title) text += '\n## ' + title.textContent.trim() + '\n\n';
+    const cards = s.querySelectorAll('.card, .quote-card');
+    cards.forEach(c => {
+      text += c.innerText.trim() + '\n\n';
+    });
+  });
+  navigator.clipboard.writeText(text).then(() => {
+    showToast('📋 已复制全文到剪贴板，可直接粘贴到Obsidian');
+  }).catch(() => showToast('❌ 复制失败，请手动选择文字'));
+});
+
+// ——— 恢复已保存的编辑 ———
+window.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('bobo_day3_edits');
+  if(saved) {
+    try {
+      const data = JSON.parse(saved);
+      const els = document.querySelectorAll('.card, .quote-card p, .hero h1');
+      els.forEach((el, i) => {
+        if(data[i] !== undefined) el.innerHTML = data[i];
+      });
+      showToast('📂 已恢复上次保存的编辑内容', 3000);
+    } catch(e) {}
+  }
+});
+
+// ——— 导航高亮 ———
+const sections = document.querySelectorAll('.section[id]');
+const navLinks = document.querySelectorAll('.toc-inner a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => {
+    if(window.scrollY >= s.offsetTop - 80) cur = s.id;
+  });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--accent1)' : '';
+    a.style.borderColor = a.getAttribute('href') === '#' + cur ? 'var(--accent1)' : '';
+  });
+}, { passive: true });
+</script>
+</body>
+</html>
